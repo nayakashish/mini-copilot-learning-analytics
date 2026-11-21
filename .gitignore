@@ -15,3 +15,5 @@ models/
 
 temp/
 CLAUDE.md
+# editor event logs (made while using the editor)
+editor/logs/

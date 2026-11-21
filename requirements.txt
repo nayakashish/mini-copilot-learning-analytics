@@ -1,3 +1,4 @@
 matplotlib==3.10.9
 pytest==9.2.0
 parso==0.8.7
+Flask==3.1.0
