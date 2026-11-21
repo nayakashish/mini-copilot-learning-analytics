@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-Copilot editor</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="/static/editor.css">
+</head>
+<body>
+<header>
+  <strong>Mini-Copilot</strong>
+  <span id="status">loading...</span>
+  <span class="hint">Tab = accept, Up/Down = pick, Esc = close</span>
+</header>
+<textarea id="code">def main():
+    
+</textarea>
+<ul id="suggestions" hidden></ul>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="/static/editor.js"></script>
+</body>
+</html>
