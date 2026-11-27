@@ -60,7 +60,8 @@ function ask() {
       if (id !== latest) return; // I typed more while waiting, this answer is old
       items = out.suggestions; prefix = out.prefix; selected = 0; lastMs = out.ms;
       showStatus(); render();
-      if (items.length) log({ event: "shown", shown: items, prefix, ms: out.ms });
+      // "none" = nothing to suggest, so the stats can count those too
+      log({ event: items.length ? "shown" : "none", shown: items, prefix, ms: out.ms });
     });
 }
 
