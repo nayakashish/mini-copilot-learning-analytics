@@ -43,7 +43,7 @@ had its own log.
 
 ## Numbers
 
-After adding my notes above I pulled the logs by running the editor_stats.py file on the logs. The logs gave me the following statistics from these two editing sessions: 
+After adding my notes above I pulled the logs by running the editor_stats.py file on the logs and put them in [stats.py](results/editor/stats.csv). The logs gave me the following statistics from these two editing sessions: 
 
 | Measure | ast-4 | letter-10 |
 |---|---|---|
