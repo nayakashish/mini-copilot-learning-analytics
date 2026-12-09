@@ -62,3 +62,12 @@ I would keep the ast-4 model as it was able to predict words accurately and cons
 After completing the task with ast-4 the letter-10 model felt like quite a step down. With most suggestions being rare words or characters and the model not predicting the words as well as ast. 
 
 Neither model makes it super efficient and are very accurate with predictions from my brief assessment, however the ast-4 model definitely performs better than the letter-10 model. 
+
+## What's missing?
+
+A few features missing that would make the experience better include:
+ - The closing bracket loop resolved so closing braces aren't suggested unless its actually needed
+ - Since tab accepts the suggestion, the editor can't indent or un-indent which is a very used feature for python especially. Need to remap tab to something else or give an alternative so indenting is still possible. 
+ - Names that were just defined have a very low chance of coming up in suggestions unless its a very common name in the training data. Functionality that allows the model to suggest words from the local file would improve the experience. 
+ - Sometimes there are no suggestions at all, and I haven't been able to isolate why this happens or when. Need to look into this further for resolving or improving the experience in this area. 
+ - If the editor could show stats of the model as the user is typing it would improve the experience to understand how the model works or what accuracy percentages it is currently working with for the words it is getting. 
