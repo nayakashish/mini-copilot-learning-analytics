@@ -41,7 +41,7 @@ halfway, so I repair the ending first (close brackets and strings, add a
 ## Which model is best
 
 **ast-4.** It has the best top-1 and top-5, and a better edit distance than
-word-4. The honest part is that the gain is small (about 2 points top-1), and
+word-4. The catch is that the gain is small (about 2 points top-1), and
 the edit distance is still behind letter-10.
 
 **Runner-up: letter-10.** It's less accurate (31.9%), but its misses are

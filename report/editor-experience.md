@@ -37,7 +37,7 @@ had its own log.
   - after with open(path it suggested paths rather than close brace.
   - it gives some random words sometimes which I feel are not common words
 - General Notes:
-  - It barely ever suggested useful suggestions expect for very common characters like braces and colons. 
+  - It barely ever suggested useful suggestions except for very common characters like braces and colons. 
   - I had thought that a letter model would be able to suggest pretty well if the word was mid-typed, however this model would not suggest anything useful
   - Almost the entirety of the average_columns.py file was typed by me and not assisted by the model.
 
