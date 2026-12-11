@@ -239,6 +239,20 @@ The task I typed with both models is [`report/average_columns.py`](report/averag
 my notes from both runs are in [`report/editor-experience.md`](report/editor-experience.md)
 and screenshots are in `results/screenshots/`.
 
+### Hosting it for someone else (temporary)
+
+So the TA or instructor can try the editor without installing anything, I can run it on my
+own machine and put a Cloudflare tunnel in front of it:
+
+```sh
+python3 editor/app.py
+cloudflared tunnel --url http://127.0.0.1:5000
+```
+
+`cloudflared` prints a `https://<random>.trycloudflare.com` link, and anyone with the link can
+use it. Everyone who uses it is logged to `editor/logs/` like I am.
+The link only works while my laptop and these two commands are running.
+
 ## Tests
 
 ```sh

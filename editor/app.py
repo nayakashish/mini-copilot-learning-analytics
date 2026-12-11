@@ -25,8 +25,12 @@ LOGS = HERE / "logs"
 DEFAULT_N = {"ast": 4, "word": 4, "letter": 10}
 
 
+MAX_CODE = 20_000  # chars, so a hosted copy can't be fed huge files
+
+
 def create_app(predictor, log_file: Path | None = None) -> Flask:
     app = Flask(__name__, static_folder=str(HERE / "static"), static_url_path="/static")
+    app.config["MAX_CONTENT_LENGTH"] = 100_000
 
     @app.get("/")
     def index():
@@ -40,7 +44,7 @@ def create_app(predictor, log_file: Path | None = None) -> Flask:
     def predict():
         body = request.get_json(force=True)
         start = time.perf_counter()
-        out = complete(predictor, body.get("code", ""), int(body.get("k", 5)))
+        out = complete(predictor, body.get("code", "")[-MAX_CODE:], int(body.get("k", 5)))
         out["ms"] = round((time.perf_counter() - start) * 1000)
         out["model"] = predictor.name
         return jsonify(out)
