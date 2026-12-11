@@ -5,4 +5,14 @@ services:
     mem_limit: 256m
     cpus: 0.5
     ports:
-      - "127.0.0.1:5000:5000"
+      - "5000:5000"
+
+  # temporary public link: docker compose --profile tunnel up -d, then
+  # docker compose logs tunnel to see the trycloudflare.com address
+  tunnel:
+    profiles: ["tunnel"]
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://editor:5000
+    depends_on:
+      - editor
