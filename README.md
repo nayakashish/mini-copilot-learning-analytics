@@ -241,17 +241,19 @@ and screenshots are in `results/screenshots/`.
 
 ### Hosting it for someone else (temporary)
 
-So the TA or instructor can try the editor without installing anything, I can run it on my
-own machine and put a Cloudflare tunnel in front of it:
+So the TA or instructor can try the editor without installing anything, I run it in docker
+on my server and put a Cloudflare tunnel in front of it. The image only has the ast-4 model
+(trained with `--max-n 4`, which gives the same suggestions as n = 10 for ast-4), so it uses
+about 130 MB of memory, and it doesn't log anything.
 
 ```sh
-python3 editor/app.py --no-log
+docker compose up -d --build      # fetches the data and trains while building, needs internet
 cloudflared tunnel --url http://127.0.0.1:5000
 ```
 
-`cloudflared` prints a `https://<random>.trycloudflare.com` link, and anyone with the link can
-use it. `--no-log` means nothing anyone types is saved.
-The link only works while my laptop and these two commands are running.
+`docker-compose.yml` restarts it if it stops, and caps it at 0.5 CPU and 256 MB. `cloudflared`
+prints a `https://<random>.trycloudflare.com` link, and anyone with the link can use it.
+The link only works while the tunnel is running. To take it down: `docker compose down`.
 
 ## Tests
 

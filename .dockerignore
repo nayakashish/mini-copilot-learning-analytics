@@ -1,0 +1,13 @@
+.git
+venv
+.venv
+__pycache__
+.pytest_cache
+data/raw
+models
+editor/logs
+temp
+results
+report
+tests
+*.pdf
