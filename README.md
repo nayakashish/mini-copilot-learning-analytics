@@ -7,6 +7,9 @@ and edit distance, and the best one is demoed in a small text editor.
 The full write-up can be found here: [`report/final-report.pdf`](report/final-report.pdf).
 This repo has the code, data list, results and notes that go into it.
 
+Temporary Live Demo: [mini-copilot.nayakashish.cc](https://mini-copilot.nayakashish.cc)
+(Site is temporary and self-hosted, so no guarantee t will always be up.)
+
 ## Status
 
 Everything from the project spec is completed. 
