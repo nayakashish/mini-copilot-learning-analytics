@@ -247,13 +247,12 @@ on my server and put a Cloudflare tunnel in front of it. The image only has the 
 about 130 MB of memory, and it doesn't log anything.
 
 ```sh
-docker compose up -d --build      # fetches the data and trains while building, needs internet
-cloudflared tunnel --url http://127.0.0.1:5000
+docker compose --profile tunnel up -d --build   # needs internet to fetch the data and train
+docker compose logs tunnel                      # the https://<random>.trycloudflare.com link is in here
 ```
 
-`docker-compose.yml` restarts it if it stops, and caps it at 0.5 CPU and 256 MB. `cloudflared`
-prints a `https://<random>.trycloudflare.com` link, and anyone with the link can use it.
-The link only works while the tunnel is running. To take it down: `docker compose down`.
+`docker-compose.yml` restarts it if it stops, and caps it at 0.5 CPU and 256 MB. The link is made by a `cloudflared` container, and anyone with it can use the editor.
+The link only works while the tunnel is running. To take it down: `docker compose --profile tunnel down`.
 
 ## Tests
 
