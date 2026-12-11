@@ -66,15 +66,18 @@ def main() -> int:
     parser.add_argument("--model", choices=sorted(DEFAULT_N), default="ast")
     parser.add_argument("--n", type=int, help="n for the model (default: 4 for word and ast, 10 for letter)")
     parser.add_argument("--port", type=int, default=5000)
+    parser.add_argument("--no-log", action="store_true", help="don't write the event log (for hosting)")
     args = parser.parse_args()
 
     n = args.n or DEFAULT_N[args.model]
     print(f"loading {args.model} model (n={n})...")
     predictor = get_predictor(args.model, n)
 
-    LOGS.mkdir(exist_ok=True)
-    log_file = LOGS / f"{datetime.now():%Y%m%d-%H%M%S}-{predictor.name}.jsonl"
-    print(f"{predictor.name} ready, logging to {log_file}")
+    log_file = None
+    if not args.no_log:
+        LOGS.mkdir(exist_ok=True)
+        log_file = LOGS / f"{datetime.now():%Y%m%d-%H%M%S}-{predictor.name}.jsonl"
+    print(f"{predictor.name} ready, {'not logging' if log_file is None else f'logging to {log_file}'}")
     create_app(predictor, log_file).run(port=args.port)
     return 0
 

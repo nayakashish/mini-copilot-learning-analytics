@@ -245,12 +245,12 @@ So the TA or instructor can try the editor without installing anything, I can ru
 own machine and put a Cloudflare tunnel in front of it:
 
 ```sh
-python3 editor/app.py
+python3 editor/app.py --no-log
 cloudflared tunnel --url http://127.0.0.1:5000
 ```
 
 `cloudflared` prints a `https://<random>.trycloudflare.com` link, and anyone with the link can
-use it. Everyone who uses it is logged to `editor/logs/` like I am.
+use it. `--no-log` means nothing anyone types is saved.
 The link only works while my laptop and these two commands are running.
 
 ## Tests
@@ -259,7 +259,7 @@ The link only works while my laptop and these two commands are running.
 python3 -m pytest
 ```
 
-There are 99 tests, with one test file per module in `src/copilot/` plus the editor. All of them pass.
+There are 100 tests, with one test file per module in `src/copilot/` plus the editor. All of them pass.
 What each one checks, and how the models themselves were tested, is in [`TESTING.md`](TESTING.md).
 
 ## What the files do

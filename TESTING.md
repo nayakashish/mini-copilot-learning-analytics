@@ -25,7 +25,7 @@ snippets, not the real dataset, so they run quickly.
 | `test_evaluate.py` | 9 | same number of spots per project, never cuts at the very start, same seed gives same spots, layout tokens skipped in the main score |
 | `test_compare.py` | 4 | picks the best of each family, word-4 not listed twice |
 | `test_complete.py` | 12 | half-typed word taken off, only guesses that start with it are kept, no layout tokens shown, no repeats, indent tokens on empty lines |
-| `test_editor.py` | 5 | the `/predict` endpoint, the page shows the model name, the log writes a line, the optional password blocks the wrong login |
+| `test_editor.py` | 4 | the `/predict` endpoint, the page shows the model name, the log writes a line, no log file means nothing is written |
 | `test_editor_stats.py` | 4 | counts per model, one row per model, nothing shown doesn't divide by zero |
 
 ## 2. Model evaluation
