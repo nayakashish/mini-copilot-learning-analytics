@@ -8,7 +8,7 @@ The full write-up can be found here: [`report/final-report.pdf`](report/final-re
 This repo has the code, data list, results and notes that go into it.
 
 Temporary Live Demo: [mini-copilot.nayakashish.cc](https://mini-copilot.nayakashish.cc)
-(Site is temporary and self-hosted, so no guarantee t will always be up.)
+(Site is temporary and self-hosted, so no guarantee it will always be up.)
 
 ## Status
 
